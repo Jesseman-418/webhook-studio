@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Webhook Studio</title>
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<header><div class="brand"><span aria-hidden="true">↳</span> Webhook Studio</div><output id="connection" aria-live="polite">Connecting…</output></header>
+<main>
+<section class="intro"><h1>Webhook deliveries</h1><p>Send signed events, inspect each attempt, and test how your receiver responds to failures.</p></section>
+<section id="setup" class="setup" hidden>
+<h2>Connect the Go worker</h2>
+<p>Start the local worker with this dashboard’s origin, then reconnect. Your browser may ask for permission to reach your local machine.</p>
+<pre id="command"></pre><button id="reconnect" type="button">Reconnect</button>
+</section>
+<div class="layout">
+<section class="panel">
+<h2>Publish an event</h2>
+<form id="publish">
+<label>Topic<input name="topic" value="order.created" maxlength="80" required></label>
+<label>Idempotency key<input name="key" maxlength="128" required></label>
+<label>Payload<textarea name="payload" rows="6" required>{
+  "orderId": "demo-1042",
+  "amount": 1499
+}</textarea></label>
+<label>Simulated receiver failures<select name="failures"><option value="0">None</option><option value="1">First attempt</option><option value="2" selected>First two attempts</option><option value="3">First three attempts</option></select></label>
+<button id="submit" type="submit" disabled>Publish event</button>
+<output id="feedback" aria-live="polite"></output>
+</form>
+</section>
+<div class="activity">
+<section class="panel">
+<div class="panel-heading"><h2>Delivery history</h2><button id="refresh" type="button" class="secondary">Refresh</button></div>
+<div id="events"></div>
+</section>
+<section class="panel">
+<h2>Test inbox</h2>
+<div id="inbox"></div>
+</section>
+</div>
+</div>
+</main>
+</body>
+</html>
